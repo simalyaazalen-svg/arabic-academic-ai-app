@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: arabic-ai-doc-backend
+    env: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: BACKEND_CORS_ORIGINS
+        value: https://YOUR-VERCEL-DOMAIN.vercel.app,http://localhost:3000
+      - key: FILE_TTL_SECONDS
+        value: "3600"
